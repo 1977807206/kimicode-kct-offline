@@ -10,7 +10,8 @@ README、详细说明书、展示图与发版通用规则遵循用户技能 `git
 - Release 资产清单（版本号 `X.Y.Z` 随发版递增并写入文件名）：
   - `kimicode-kct-offline-X.Y.Z.zip`：插件安装包。由 `scripts/package.py` 生成，zip 根目录直接放 `plugin.json`、`renderer.js`、`settings.js`、`LICENSE`、`NOTICE.md` 共 5 个文件，不带 `plugin/` 外层目录，不含 `README.md`、`AGENTS.md`、`docs/`、`src/` 或 `scripts/`。
   - `kct-offline-service-X.Y.Z.zip`：本机服务安装包。由 `scripts/package.py` 生成，zip 根目录直接放 `service/` 下固定 6 个文件，不含 `__pycache__`、`server.log`、`*.pid`、`pythonw.txt`。
-  - `translate-en_zh-1_9.argosmodel`：约 70 MB 的英中离线模型包。作为 Release 附件上传（供安装脚本离线或下载安装），**不提交进 git 仓库**。`install-service.ps1` 默认下载地址里的 tag 随发版更新，与 `ModelUrl` 默认值保持同步。
+  - `SHA256SUMS`：列出上述两个 zip 的 SHA-256 纯文本校验文件。
+  - 约 70 MB 的英中模型包 `translate-en_zh-1_9.argosmodel` **不作为 Release 附件上传，也不提交进 git 仓库**（国内直连 GitHub 大文件上下行易被重置）。`install-service.ps1` 的 `ModelUrl` 默认值固定为 Argos 官方源 `https://argos-net.com/v1/translate-en_zh-1_9.argosmodel`，上游模型版本变化时同步更新该 URL 及文档说明。
 - 预览图：`docs/preview.png`。「产品本体」对应左侧两个带工具栏的思考过程块（译文视图与切回原文视图），「核心亮点」对应离线中文译文、原样保留的代码与链接，以及右侧由真实 `settings.js` 渲染的本机服务在线状态与测试译文。预览图由真实插件代码在无隐私演示页渲染生成，不得截取真实会话正文或账号额度信息。
 
 ## 2. 代码与文档同步约束

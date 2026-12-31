@@ -21,6 +21,7 @@
   - `pythonw.txt`：安装脚本探测到的无窗口解释器绝对路径（如 `pythonw.exe`），由 `start-service.vbs` 读取。文件不存在或路径失效时回退到 PATH 里的 `pythonw.exe`。
   - `server.log`：服务运行日志（加载耗时、启动地址、每次 HTTP 请求状态码与异常堆栈）。文件超过 2 MB 时，启动阶段自动只保留末尾约 512 KB。
   - `kct-offline-service.pid`：当前服务进程 PID 文件，正常退出时自动删除。
+- 模型包默认通过 `https://argos-net.com/v1/translate-en_zh-1_9.argosmodel`（Argos 官方包源，可用 `-ModelUrl` 覆盖）下载到 `%TEMP%\translate-en_zh-1_9.argosmodel`。下载先写入 `.part` 临时文件，校验大于 60 MB 后才改名到正式缓存文件，已有缓存小于 60 MB 会重新下载，避免半截文件被误用。也可以用 `-ModelPackage` 指定本地 `.argosmodel` 文件完全跳过下载。
 - Argos 英中模型包由 `argostranslate.package.install_from_path` 安装到用户数据目录（默认 `%USERPROFILE%\.local\share\argos-translate\packages\translate-en_zh-1_9`）。服务目录删除不影响已安装的模型包。
 
 ### 自启与进程生命周期
@@ -214,7 +215,7 @@
 - **留在本机的内容**：代码块、行内代码、链接、中文片段只参与本地切分与拼回，不作为正文发给翻译模型，更不会发往外部。本机模型服务本身只监听回环地址，局域网其他设备无法连接。
 - **不会自动改走外网**：即使把本机服务地址改成 `https://translate.googleapis.com/...` 或 Bing 地址，插件的 `localEndpoint` 校验也会直接返回空并拒绝请求。插件清单里也没有 `net:https` 权限，核心层同样会拦截外网请求。
 - **模型运行期间不联网**：由于默认 stanza 分句器会从 GitHub 下载 `resources.json` 的行为与离线目标冲突，服务在启动加载模型时强制把分句器替换为纯本地正则规则 `LocalSentencizer`，实测在拦截全部非回环 socket 连接的环境下翻译正常完成。
-- **什么时候会联网**：只有两处与翻译本身无关的安装行为会联网：一是运行 `install-service.ps1` 时 pip 安装 `argostranslate` 及其依赖、下载 `.argosmodel` 模型文件，二是用户手动去 GitHub Releases 下载 zip。安装完成后日常使用不需要网络。
+- **什么时候会联网**：只有两处与翻译本身无关的安装行为会联网：一是运行 `install-service.ps1` 时 pip 安装 `argostranslate` 及其依赖、从 Argos 官方源下载 `.argosmodel` 模型文件，二是用户手动去 GitHub Releases 下载 zip。安装完成后日常使用不需要网络。
 
 ## 8. 常见问题 FAQ
 

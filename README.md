@@ -21,7 +21,7 @@
    powershell -ExecutionPolicy Bypass -File .\install-service.ps1
    ```
 
-   脚本会自动安装 `argostranslate` 依赖（优先清华镜像，失败回退官方 PyPI）、从本仓库同版本 Release 下载英中模型包（也可用 `-ModelPackage` 指定已下载的 `.argosmodel` 文件跳过下载）、把服务部署到 `%APPDATA%\EnhancedKimiDesktop\kct-offline-service`、注册登录自启计划任务 `KCTOfflineTranslator` 并立即启动，等待健康检查通过。模型加载预热约 10 秒。
+   脚本会自动安装 `argostranslate` 依赖（优先清华镜像，失败回退官方 PyPI）、从 Argos 官方源 `argos-net.com` 下载英中模型包（也可用 `-ModelPackage` 指定已下载的 `.argosmodel` 文件跳过下载）、把服务部署到 `%APPDATA%\EnhancedKimiDesktop\kct-offline-service`、注册登录自启计划任务 `KCTOfflineTranslator` 并立即启动，等待健康检查通过。模型加载预热约 10 秒。
 
 2. 安装离线翻译插件。到 Releases 页面下载 `kimicode-kct-offline-1.0.0.zip`（保持 zip 不解压），在 Kimi Code 的「设置 → 插件 → 本地安装」选中这个 zip，启用「思考翻译离线版」。
 
@@ -31,7 +31,7 @@
    powershell -ExecutionPolicy Bypass -File .\install-service.ps1 -PluginZip "C:\你的路径\kimicode-kct-offline-1.0.0.zip"
    ```
 
-> `kimicode-kct-offline-1.0.0.zip` 只包含插件运行必需的 5 个文件（`plugin.json`、`renderer.js`、`settings.js`、`LICENSE`、`NOTICE.md`），可直接作为插件包安装。`kct-offline-service-1.0.0.zip` 是本机后台翻译服务的安装包，两者分工不同，需要配合使用。压缩包内不含开发脚本与构建源码。
+> Release 提供两个 zip 安装包和 `SHA256SUMS` 校验文件，模型包不重复放进 GitHub 附件，由安装脚本从 Argos 官方源下载。`kimicode-kct-offline-1.0.0.zip` 只包含插件运行必需的 5 个文件（`plugin.json`、`renderer.js`、`settings.js`、`LICENSE`、`NOTICE.md`），可直接作为插件包安装。`kct-offline-service-1.0.0.zip` 是本机后台翻译服务的安装包，两者分工不同，需要配合使用。压缩包内不含开发脚本与构建源码。
 
 ### 源码目录安装
 

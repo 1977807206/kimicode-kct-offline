@@ -3,7 +3,7 @@
   [string]$PluginZip = '',
   [string]$ModelPackage = '',
   [string]$PythonPath = '',
-  [string]$ModelUrl = 'https://github.com/1977807206/kimicode-kct-offline/releases/download/v1.0.0/translate-en_zh-1_9.argosmodel',
+  [string]$ModelUrl = 'https://argos-net.com/v1/translate-en_zh-1_9.argosmodel',
   [switch]$SkipDeps,
   [switch]$NoStart
 )
@@ -80,9 +80,15 @@ if (-not (Test-ModelInstalled -Py $py)) {
   $modelFile = $ModelPackage
   if (-not $modelFile) {
     $modelFile = Join-Path $env:TEMP 'translate-en_zh-1_9.argosmodel'
-    if (-not (Test-Path -LiteralPath $modelFile)) {
-      Write-Output "正在下载英中离线模型包（约 70 MB）..."
-      Invoke-WebRequest -Uri $ModelUrl -OutFile $modelFile -TimeoutSec 600
+    $existingSize = if (Test-Path -LiteralPath $modelFile) { (Get-Item -LiteralPath $modelFile).Length } else { 0 }
+    if ($existingSize -lt 60000000) {
+      Write-Output "正在下载英中离线模型包（约 70 MB，来自 Argos 官方源）..."
+      $partFile = "$modelFile.part"
+      if (Test-Path -LiteralPath $partFile) { Remove-Item -LiteralPath $partFile -Force }
+      Invoke-WebRequest -Uri $ModelUrl -OutFile $partFile -TimeoutSec 600
+      $partSize = (Get-Item -LiteralPath $partFile).Length
+      if ($partSize -lt 60000000) { Remove-Item -LiteralPath $partFile -Force; throw "下载的模型包大小异常（$partSize 字节），请稍后重试或用 -ModelPackage 指定本地模型文件" }
+      Move-Item -LiteralPath $partFile -Destination $modelFile -Force
     }
   }
   if (-not (Test-Path -LiteralPath $modelFile)) { throw "找不到模型包: $modelFile" }
