@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.vbs text eol=crlf
+*.png binary
+.release/
+__pycache__/
+*.pyc
+*.log
+*.pid
+pythonw.txt
+node_modules/
+.DS_Store
